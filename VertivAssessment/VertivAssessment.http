@@ -1,0 +1,28 @@
+@VertivAssessment_HostAddress = http://localhost:5256
+
+GET {{VertivAssessment_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+### Generate OTP
+POST {{VertivAssessment_HostAddress}}/api/otp/generate
+Content-Type: application/json
+Accept: application/json
+
+{
+  "userId": "testuser",
+  "requestTime": "2024-08-08T12:00:00Z"
+}
+
+### Validate OTP
+POST {{VertivAssessment_HostAddress}}/api/otp/validate
+Content-Type: application/json
+Accept: application/json
+
+{
+  "userId": "testuser",
+  "otp": "123456"
+}
+
+###
